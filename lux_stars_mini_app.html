@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101010">
+  <title>LUX STARS</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root{--bg:#101010;--panel:#1b1b1b;--panel2:#242424;--yellow:#ffd21a;--white:#fff;--muted:#bdbdbd}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;padding:18px 14px 100px}
+    .wrap{max-width:680px;margin:auto}
+    header{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 20px}
+    .brand{font-size:25px;font-weight:900;letter-spacing:1px;color:var(--yellow)}
+    .tag{font-size:11px;color:#111;background:var(--yellow);padding:6px 9px;border-radius:20px;font-weight:800}
+    .hero{background:linear-gradient(135deg,#28230d,#1b1b1b 65%);border:1px solid #665515;border-radius:20px;padding:20px;margin-bottom:20px}
+    .hero h1{margin:0 0 7px;font-size:25px}.hero h1 span{color:var(--yellow)}
+    .hero p{margin:0;color:#ddd;line-height:1.45;font-size:14px}
+    .section-title{font-size:18px;font-weight:800;margin:22px 2px 12px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .product{background:var(--panel);border:1px solid #393323;border-radius:15px;padding:14px;min-width:0}
+    .stars{font-size:21px;font-weight:900;color:var(--yellow);margin-bottom:7px}
+    .sub{font-size:12px;color:var(--muted);margin-bottom:12px}
+    .price{font-size:17px;font-weight:800;margin-bottom:12px}
+    button{border:0;border-radius:11px;background:var(--yellow);color:#111;font-weight:900;padding:12px 14px;font-size:14px;cursor:pointer;width:100%}
+    button:active{transform:scale(.98)}
+    .secondary{background:var(--panel2);color:var(--yellow);border:1px solid #665515}
+    .cart{margin-top:20px;background:var(--panel);border:1px solid #393323;border-radius:17px;padding:16px}
+    .cart-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #333;font-size:14px}
+    .cart-row:last-child{border:0}
+    .total{display:flex;justify-content:space-between;font-size:19px;font-weight:900;margin:14px 0}
+    .note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+    .empty{color:var(--muted);font-size:14px}
+    footer{text-align:center;color:#777;font-size:11px;margin-top:25px}
+    @media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="brand">⭐ LUX STARS</div><div class="tag">TELEGRAM SHOP</div></header>
+  <section class="hero">
+    <h1>Твій магазин <span>Telegram Stars</span></h1>
+    <p>Обери пакет зірок, додай його до кошика та сформуй заявку.</p>
+  </section>
+  <div class="section-title">Каталог пакетів</div>
+  <main class="grid" id="catalog"></main>
+  <section class="cart">
+    <div class="section-title" style="margin:0 0 8px">🛒 Кошик</div>
+    <div id="cartItems" class="empty">Кошик поки порожній.</div>
+    <div class="total"><span>Разом</span><span id="total">0 грн</span></div>
+    <button id="orderBtn" onclick="sendOrder()">Сформувати замовлення</button>
+    <p class="note">Ціни розраховані за тарифом 90 грн за 100 ⭐. Ця версія формує текст заявки, але не приймає оплату й не виконує автоматичне зарахування зірок.</p>
+  </section>
+  <footer>LUX STARS • Telegram Stars</footer>
+</div>
+<script>
+  const tg = window.Telegram?.WebApp;
+  tg?.ready();
+  tg?.expand();
+
+  // За потреби вкажи username свого бота без символу @.
+  const BOT_USERNAME = "LuxStarsBot";
+
+  const packs = [50,75,100,150,200,250,300,350,500,1000,1500,2500,5000,10000,25000];
+  const cart = new Map();
+  const money = n => (n * 0.9).toLocaleString("uk-UA",{minimumFractionDigits:0,maximumFractionDigits:2}) + " грн";
+
+  document.getElementById("catalog").innerHTML = packs.map(n => `
+    <article class="product">
+      <div class="stars">${n.toLocaleString("uk-UA")} ⭐</div>
+      <div class="sub">Пакет Telegram Stars</div>
+      <div class="price">${money(n)}</div>
+      <button onclick="addToCart(${n})">Додати</button>
+    </article>`).join("");
+
+  function addToCart(n){
+    cart.set(n,(cart.get(n)||0)+1);
+    renderCart();
+    tg?.HapticFeedback?.notificationOccurred("success");
+  }
+  function renderCart(){
+    const el=document.getElementById("cartItems");
+    if(!cart.size){el.className="empty";el.textContent="Кошик поки порожній.";}
+    else{
+      el.className="";
+      el.innerHTML=[...cart].map(([n,q])=>`
+        <div class="cart-row">
+          <span>${n.toLocaleString("uk-UA")} ⭐ × ${q}</span>
+          <span>${money(n*q)}</span>
+          <button class="secondary" style="width:auto;padding:5px 9px" onclick="removeOne(${n})">−</button>
+        </div>`).join("");
+    }
+    const sum=[...cart].reduce((s,[n,q])=>s+n*q,0);
+    document.getElementById("total").textContent=money(sum);
+  }
+  function removeOne(n){
+    const q=cart.get(n)||0;
+    if(q<=1)cart.delete(n);else cart.set(n,q-1);
+    renderCart();
+  }
+  function sendOrder(){
+    if(!cart.size){
+      tg?.showAlert ? tg.showAlert("Спочатку додай пакет у кошик.") : alert("Спочатку додай пакет у кошик.");
+      return;
+    }
+    const lines=[...cart].map(([n,q])=>`${n} ⭐ × ${q} — ${money(n*q)}`);
+    const sum=[...cart].reduce((s,[n,q])=>s+n*q,0);
+    const message="Заявка LUX STARS%0A"+encodeURIComponent(lines.join("\n"))+
+      "%0AРазом: "+encodeURIComponent(money(sum));
+    if(BOT_USERNAME!=="YOUR_BOT_USERNAME"){
+      const url=`https://t.me/${BOT_USERNAME}?start=${encodeURIComponent("order_"+Date.now())}`;
+      if(tg?.openTelegramLink) tg.openTelegramLink(url); else window.open(url,"_blank");
+      tg?.showAlert?.("Відкрив бота. Надішли йому склад замовлення:\n"+lines.join("\n")+"\nРазом: "+money(sum));
+    }else{
+      const text="Заявка LUX STARS\n"+lines.join("\n")+"\nРазом: "+money(sum);
+      if(tg?.showPopup) tg.showPopup({title:"Заявка сформована",message:text,buttons:[{type:"ok"}]});
+      else alert(text+"\n\nПеред публікацією заміни YOUR_BOT_USERNAME на username свого бота.");
+    }
+  }
+</script>
+</body>
+</html>
