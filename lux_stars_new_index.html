@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LUX STARS</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#101010;color:#fff;font-family:Arial,sans-serif}
+body{padding-bottom:68px;overflow-x:hidden}
+header{height:40px;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:900;letter-spacing:2px;color:#ffd400}
+main{width:100%;max-width:620px;margin:0 auto;padding:1px 10px 6px}
+.page{display:none}.page.active{display:block}
+h2{font-size:16px;margin:3px 0 6px}
+.catalog{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%}
+.tile{min-width:0;aspect-ratio:1/0.68;background:#202020;border:1px solid #4a4a4a;border-radius:15px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px}
+.tile-name{font-size:12px;font-weight:800;line-height:1.2}
+.tile-price{font-size:16px;font-weight:900;color:#ffd400}
+.add{width:100%;max-width:135px;border:0;border-radius:9px;background:#ffd400;color:#111;padding:6px 3px;font-size:10px;font-weight:800}
+.bulk{margin-top:5px;padding:5px 7px;border-radius:10px;background:#292400;border:1px solid #665500;text-align:center;font-size:12px;line-height:1.4}
+.bulk strong{display:block;color:#ffd400;font-size:10px}
+a{color:#ffd400;font-weight:800;text-decoration:none}
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:#191919;border-top:1px solid #444;padding:5px 8px calc(5px + env(safe-area-inset-bottom))}
+nav button{border:0;background:transparent;color:#bbb;font-size:13px;font-weight:700;padding:5px}
+nav button.active{color:#ffd400}
+nav .ico{display:block;font-size:17px;margin-bottom:3px}
+.panel{background:#202020;border:1px solid #444;border-radius:13px;padding:14px;margin:10px 0}
+.muted{color:#aaa;font-size:13px;line-height:1.5}
+.item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #383838}
+.smallbtn{border:0;border-radius:8px;padding:8px 12px;background:#ffd400;color:#111;font-weight:800}
+.empty{text-align:center;color:#aaa;padding:25px 8px}
+.progress{height:8px;background:#444;border-radius:9px;overflow:hidden;margin:10px 0}
+.progress span{display:block;width:0;height:100%;background:#ffd400}
+@media(min-width:500px){.catalog{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{aspect-ratio:1/0.82}}
+</style>
+</head>
+<body>
+<header>⭐ LUX STARS</header>
+<main>
+<section id="starsPage" class="page active">
+<h2>Каталог Stars</h2>
+<div class="catalog">
+  <div class="tile"><div class="tile-name">⭐ 50 Stars</div><div class="tile-price">45 грн</div><button class="add" data-stars="50" data-price="45">Додати в кошик</button></div>
+  <div class="tile"><div class="tile-name">⭐ 100 Stars</div><div class="tile-price">90 грн</div><button class="add" data-stars="100" data-price="90">Додати в кошик</button></div>
+  <div class="tile"><div class="tile-name">⭐ 150 Stars</div><div class="tile-price">135 грн</div><button class="add" data-stars="150" data-price="135">Додати в кошик</button></div>
+  <div class="tile"><div class="tile-name">⭐ 250 Stars</div><div class="tile-price">225 грн</div><button class="add" data-stars="250" data-price="225">Додати в кошик</button></div>
+  <div class="tile"><div class="tile-name">⭐ 500 Stars</div><div class="tile-price">450 грн</div><button class="add" data-stars="500" data-price="450">Додати в кошик</button></div>
+  <div class="tile"><div class="tile-name">⭐ 750 Stars</div><div class="tile-price">675 грн</div><button class="add" data-stars="750" data-price="675">Додати в кошик</button></div>
+  <div class="tile"><div class="tile-name">⭐ 1 000 Stars</div><div class="tile-price">900 грн</div><button class="add" data-stars="1000" data-price="900">Додати в кошик</button></div>
+  <div class="tile"><div class="tile-name">⭐ 2 000 Stars</div><div class="tile-price">1 800 грн</div><button class="add" data-stars="2000" data-price="1800">Додати в кошик</button></div>
+</div>
+<div class="bulk"><strong>ПОТРІБНО БІЛЬШЕ STARS ОПТОМ?</strong>Пиши до адміністрації: <a href="https://t.me/llnzb">@llnzb</a></div>
+</section>
+
+<section id="cartPage" class="page">
+<h2>Кошик</h2>
+<div class="panel" id="cartItems"><div class="empty">Кошик поки порожній</div></div>
+<div class="panel"><strong id="total">Разом: 0 грн</strong><p class="muted">Щоб оформити замовлення, напиши адміністратору.</p><a href="https://t.me/llnzb">Написати адміністратору</a></div>
+</section>
+
+<section id="profilePage" class="page">
+<div class="bulk"><strong>ХОЧЕШ КУПИТИ ОПТОМ 1 000+ STARS?</strong>Пиши до адміністрації: <a href="https://t.me/llnzb">@llnzb</a></div>
+<h2>Профіль</h2>
+<div class="panel"><strong>Мій ранг</strong><p>Початківець</p><div class="progress"><span></span></div><p class="muted">Підтверджені покупки: 0 Stars</p></div>
+<div class="panel"><strong>Адміністрація</strong><p class="muted">Питання щодо замовлення:</p><a href="https://t.me/llnzb">@llnzb</a></div>
+</section>
+</main>
+<nav>
+<button class="active" data-page="starsPage"><span class="ico">⭐</span>Stars</button>
+<button data-page="cartPage"><span class="ico">🛒</span>Кошик</button>
+<button data-page="profilePage"><span class="ico">👤</span>Профіль</button>
+</nav>
+<script>
+const cart=new Map();
+document.querySelectorAll('.add').forEach(button=>button.addEventListener('click',()=>{
+ const stars=Number(button.dataset.stars),price=Number(button.dataset.price);
+ const current=cart.get(stars)||{price,count:0};current.count++;cart.set(stars,current);renderCart();
+ button.textContent='Додано ✓';setTimeout(()=>button.textContent='Додати в кошик',900);
+}));
+function renderCart(){
+ const box=document.getElementById('cartItems');let sum=0;
+ if(cart.size===0){box.innerHTML='<div class="empty">Кошик поки порожній</div>';document.getElementById('total').textContent='Разом: 0 грн';return;}
+ box.innerHTML='';
+ cart.forEach((v,stars)=>{sum+=v.price*v.count;const row=document.createElement('div');row.className='item';
+ row.innerHTML='<span>⭐ '+stars.toLocaleString('uk-UA')+' Stars × '+v.count+'<br><span class="muted">'+(v.price*v.count).toLocaleString('uk-UA')+' грн</span></span><button class="smallbtn" type="button">−</button>';
+ row.querySelector('button').addEventListener('click',()=>{v.count--;if(v.count<=0)cart.delete(stars);renderCart();});box.appendChild(row);});
+ document.getElementById('total').textContent='Разом: '+sum.toLocaleString('uk-UA')+' грн';
+}
+document.querySelectorAll('nav button').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('.page').forEach(page=>page.classList.remove('active'));
+ document.getElementById(button.dataset.page).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b===button));
+}));
+</script>
+</body>
+</html>
